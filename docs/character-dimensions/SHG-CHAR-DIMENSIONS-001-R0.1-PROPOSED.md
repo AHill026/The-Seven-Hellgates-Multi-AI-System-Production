@@ -1,11 +1,11 @@
 # SHG-CHAR-DIMENSIONS-001 — Character Dimension Proposal Register
 
-**Revision:** R0.1 PROPOSED — Project Owner review required  
+**Revision:** R0.2 OWNER-APPROVED DESIGN TARGETS — DOCUMENTARY ONLY  
 **Prepared:** 12 December 2026  
 **Project:** THE SEVEN HELLGATES  
 **Authority:** Project Lead / Creative Director retains final approval  
 **Repository branch:** docs/shg-gfx-001-r0.1-draft  
-**Status:** DOCUMENTARY PROPOSAL ONLY — NOT OFFICIAL / NOT APPROVED FOR PRODUCTION  
+**Status:** OWNER-APPROVED PROVISIONAL DESIGN TARGETS — NOT MEASURED / NOT CANONICAL / NOT APPROVED FOR PRODUCTION  
 **Budget:** $0  
 **Gate status:** Gate 3 CLOSED — NOT AUTHORIZED · Gate 5 NOT GRANTED · Stage 1 OPEN
 
@@ -19,20 +19,23 @@ This register proposes missing character dimensions so the Project Owner can rev
 
 No code, 3D asset, Blender file, model, texture, rig, animation, or production configuration is changed by this document.
 
-## 2. Measurement convention proposed for approval
+## 2. Owner-approved measurement and scale convention (design documentation only)
 
 For consistency, this register proposes the following convention:
 
-- Units: metres (m) for design-scale dimensions only.
+- Canonical design-document dimensions: metres (m).
 - Height: ground/contact plane to the highest part of the character's body, armour, crown, hood, or permanent silhouette. Excludes separately held weapons and temporary effects.
 - Width: maximum left-to-right character envelope in the standard neutral/combat-ready pose. Weapon span is listed separately.
 - Depth: maximum front-to-back character envelope in the same pose.
 - Deployed envelope: separately records appendages or effects that expand substantially during combat.
 - Floating characters: record body height and hover clearance separately.
 - Weapons: record total length and maximum head/blade width where a new proposal is supplied.
-- Existing source dimensions in "code units" remain unconverted until the Project Owner approves a world-unit convention and technical verification confirms the conversion.
+- Blender authoring target, if/when Blender is used: Metric scene units, with 1 Blender unit representing 1 metre.
+- Unreal Engine target, if/when Unreal is confirmed: 1 Unreal Unit (UU) represents 1 centimetre; therefore 1 metre of Blender-authored scale corresponds to 100 UU at a correctly configured import boundary.
+- Do not assume Blender units and Unreal Units are numerically identical. Verify import/export scale with a measured test asset before applying conversions to production assets.
+- Existing source dimensions in other "code units" remain unconverted until their coordinate system and conversion are verified.
 
-These are proposed documentation rules, not an established project standard.
+The Project Owner has approved this as the documentation/design-scale convention. It does not establish that every existing project file uses these units, nor authorize changing scene settings, assets, code, or imports.
 
 ## 3. Named characters — realm bosses and named elite
 
@@ -77,7 +80,7 @@ The source package states that archetype heights are determined by code but does
 
 Azrael is described as approximately 1.8 m in the archetype specifications, while the production-status review records the live procedural Azrael at approximately 2.11 m. These conflict. The archetype proposals above are design targets only; they do not authorize rescaling existing code or models.
 
-**Owner decision required:** select the governing character-scale baseline (1.8 m or 2.11 m, or provide another value) before any archetype dimensions are made official or applied to assets.
+**Owner decision recorded:** 2.11 m is selected as the provisional Azrael design-height baseline for future design comparisons. The legacy ~1.8 m reference is retained in the source history as a conflicting prior value, not as the governing provisional target. This decision does not authorize changing the live procedural character, existing archetypes, code, or models. The ten archetype dimensions are approved as provisional design targets, subject to measured-model validation and any later owner revision.
 
 The 15 named mini-bosses remain scaled archetype instances in code. Their existing scale multipliers should not be changed by this register.
 
@@ -100,33 +103,38 @@ These are ambient ecosystem creatures, not realm bosses or roaming-character arc
 
 The following are not silently settled by this proposal:
 
-- Azrael baseline: ~1.8 m versus ~2.11 m.
-- Project-wide world-unit-to-metre convention.
-- Whether all proposed metric dimensions should become the canonical design scale.
+- Actual measured Azrael model height and reconciliation against the legacy ~1.8 m source reference.
+- Verification that Blender/Unreal import/export settings conform to the approved design-unit convention.
+- Whether any provisional target should become a final canonical production dimension after model validation.
 - Whether White-Eyed God has a body / is fightable and how it relates to Sovereign of Desire.
 - Fleshbound Regalia's identity and role.
 - Hollow King scythe versus Prison Seal Greatsword adoption.
 - Exact dimensions of relics that have no 3D models.
 - Exact dimensions of models that are unavailable as GLB/FBX/OBJ.
 - Scale validation of all 27 Blender models.
-- Width/depth and weapon proposals pending owner review.
+- Width/depth and weapon proposals outside the specifically approved Red Calamity, Saint of Ash, and Butcher of Ruin design targets remain pending owner review.
 - Triangle-budget ladder and performance validation; this document does not alter any triangle budget.
 
-## 7. Approval record — blank until Project Owner decision
+## 7. Owner approval record — 12 December 2026
 
-No value in this register becomes official by being committed to GitHub.
+The Project Owner approved the following recommendations in chat. Approval is limited to provisional design targets and documentation standards; it is not model measurement, final canonization, or production authorization.
 
 | Decision | Owner response |
 |---|---|
-| Approve proposed measurement convention | PENDING |
-| Approve named-character new proposals | PENDING |
-| Approve archetype height/width/depth proposals | PENDING |
-| Approve ecosystem supplementary proposals | PENDING |
-| Select Azrael scale baseline | PENDING |
-| Approve metric unit convention / conversion | PENDING |
-| Approve any production application | NOT REQUESTED / NOT AUTHORIZED |
+| Measurement convention (metre-based design dimensions, defined height/width/depth, deployed envelopes, separate weapon dimensions) | APPROVED for design documentation |
+| Blender/Unreal scale convention (Blender metric authoring at 1 BU = 1 m; Unreal at 1 UU = 1 cm, with verified 100:1 boundary) | APPROVED as conditional technical standard; engine/import settings still require verification |
+| Azrael governing provisional design height | 2.11 m APPROVED as provisional design baseline; legacy ~1.8 m source conflict retained in history |
+| Red Calamity proposed dimensions | APPROVED as provisional design targets: 4.7 m H × 3.2 m W × 2.1 m D |
+| Saint of Ash proposed dimensions | APPROVED as provisional design targets: 4.4 m H × 3.0 m W (including spine-fan silhouette) × 1.4 m D |
+| Butcher of Ruin proposed dimensions | APPROVED as provisional design targets: 4.8 m H × 3.6 m W × 2.7 m D |
+| Ten roaming-enemy archetype dimensions in §4 | APPROVED as provisional design targets |
+| Other named-character proposals in §3 not listed above | PENDING separate owner review |
+| Gluttony ecosystem supplementary proposals in §5 | PENDING separate owner review |
+| White-Eyed God body dimensions / fightable status | UNRESOLVED — no body dimensions approved |
+| Production application, model/code edits, Blender execution, asset rescaling, deployment | NOT REQUESTED / NOT AUTHORIZED |
 
-**Approval status:** NOT APPROVED.  
+**Approval status:** PARTIALLY APPROVED — PROVISIONAL DESIGN TARGETS ONLY.  
+**Measured-model status:** NOT VERIFIED.  
 **Production status:** NOT AUTHORIZED.  
 **Gate 3:** CLOSED.  
 **Gate 5:** NOT GRANTED.
@@ -136,4 +144,4 @@ No value in this register becomes official by being committed to GitHub.
 Primary source: SHG-GFX-001 Source Compilation R0.1 Draft.md, especially §§1–3, §§6–8. This proposal preserves its source-recorded values and open issues. New values are design proposals authored for Project Owner review; they are not represented as sourced measurements, code facts, or measured model dimensions.
 
 ---
-**End of SHG-CHAR-DIMENSIONS-001 R0.1 PROPOSED**
+**End of SHG-CHAR-DIMENSIONS-001 R0.2 OWNER-APPROVED DESIGN TARGETS**
